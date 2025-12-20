@@ -37,11 +37,9 @@ func NewPGStorge(connString string) (*PGstorage, error) {
 func (s *PGstorage) initTables() error {
 	sql := fmt.Sprintf(`
     CREATE TABLE IF NOT EXISTS %v (
-        %v SERIAL PRIMARY KEY,
+        %v VARCHAR(256) PRIMARY KEY,
         %v VARCHAR(100) NOT NULL,
-        %v VARCHAR(255) UNIQUE NOT NULL,
-        %v INT
-    )`, tableName, IDСolumnName, NameСolumnName, EmailСolumnName, AgeСolumnName)
+    )`, tableName, EmailСolumnName, NameСolumnName)
 	_, err := s.db.Exec(context.Background(), sql)
 	if err != nil {
 		return errors.Wrap(err, "initition tables")

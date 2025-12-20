@@ -15,11 +15,13 @@ func main() {
 		panic(fmt.Sprintf("ошибка парсинга конфига, %v", err))
 	}
 
-	studentsStorage := bootstrap.InitPGStorage(cfg)
-	studentService := bootstrap.InitStudentService(studentsStorage, cfg)
-	studentsInfoProcessor := bootstrap.InitStudentsInfoProcessor(studentService)
-	studentsinfoupsertconsumer := bootstrap.InitStudentInfoUpsertConsumer(cfg, studentsInfoProcessor)
-	studentsApi := bootstrap.InitStudentServiceAPI(studentService)
+	userStorage := bootstrap.InitPGStorage(cfg)
+	userService := bootstrap.InitUserService(userStorage, cfg)
+	// studentsInfoProcessor := bootstrap.InitStudentsInfoProcessor(userService)
+	// studentsinfoupsertconsumer := bootstrap.InitStudentInfoUpsertConsumer(
+	// 	cfg, studentsInfoProcessor,
+	// )
+	studentsApi := bootstrap.InitUserServiceAPI(userService)
 
-	bootstrap.AppRun(*studentsApi, studentsinfoupsertconsumer)
+	bootstrap.AppRun(*studentsApi)
 }

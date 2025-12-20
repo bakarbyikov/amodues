@@ -1,7 +1,8 @@
 syntax = "proto3";
 package students.service.v1;
+import "api/models/student_model.proto";
 option go_package = "github.com/Domenick1991/students/internal/pb/students_api";
-import "models/student_model.proto";
+
 import "google/api/annotations.proto";
 
 service StudentsService {
@@ -25,7 +26,7 @@ message GetStudentInfoByIDsRequest {
 }
 
 message GetStudentInfoByIDsResponse {
-    repeated students.models.v1.StudentsInfoModel studentInfos = 1;
+    repeated students.models.v1.StudentsInfoModel student_infos = 1;
 }
 
 message GetStudentInfoUpsertRequest {

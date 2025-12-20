@@ -9,8 +9,11 @@ import (
 	"github.com/samber/lo"
 )
 
-func (storage *PGstorage) UpsertStudentInfo(ctx context.Context, studentInfos []*models.StudentInfo) error {
-	query := storage.upsertQuery(studentInfos)
+func (storage *PGstorage) UpsertUserInfo(
+	ctx context.Context,
+	userInfos []*models.UserInfo,
+) error {
+	query := storage.upsertQuery(userInfos)
 	queryText, args, err := query.ToSql()
 	if err != nil {
 		return errors.Wrap(err, "generate query error")
@@ -22,19 +25,24 @@ func (storage *PGstorage) UpsertStudentInfo(ctx context.Context, studentInfos []
 	return err
 }
 
-func (storage *PGstorage) upsertQuery(studentInfos []*models.StudentInfo) squirrel.Sqlizer {
-	infos := lo.Map(studentInfos, func(info *models.StudentInfo, _ int) *StudentInfo {
-		return &StudentInfo{
-			Name:  info.Name,
+func (storage *PGstorage) upsertQuery(
+	userInfos []*models.UserInfo,
+) squirrel.Sqlizer {
+	infos := lo.Map(userInfos, func(
+		info *models.UserInfo, _ int,
+	) *UserInfo {
+		return &UserInfo{
 			Email: info.Email,
-			Age:   info.Age,
+			Name:  info.Name,
 		}
 	})
 
-	q := squirrel.Insert(tableName).Columns(NameСolumnName, EmailСolumnName, AgeСolumnName).
+	q := squirrel.
+		Insert(tableName).
+		Columns(EmailСolumnName, NameСolumnName).
 		PlaceholderFormat(squirrel.Dollar)
 	for _, info := range infos {
-		q = q.Values(info.Name, info.Email, info.Age)
+		q = q.Values(info.Email, info.Name)
 	}
 	return q
 }

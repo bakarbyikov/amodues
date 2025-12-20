@@ -9,7 +9,6 @@ import (
 	"os"
 
 	server "github.com/Domenick1991/students/internal/api/student_service_api"
-	studentsinfoupsertconsumer "github.com/Domenick1991/students/internal/consumer/students_Info_upsert_consumer"
 
 	"github.com/Domenick1991/students/internal/pb/students_api"
 	"github.com/go-chi/chi/v5"
@@ -21,9 +20,7 @@ import (
 
 func AppRun(
 	api server.StudentServiceAPI,
-	studentInfoUpsertConsumer *studentsinfoupsertconsumer.StudentInfoUpsertConsumer,
 ) {
-	go studentInfoUpsertConsumer.Consume(context.Background())
 	go func() {
 		if err := runGRPCServer(api); err != nil {
 			panic(fmt.Errorf("failed to run gRPC server: %v", err))

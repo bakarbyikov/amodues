@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package  students.models.v1;
+option go_package = "github.com/Domenick1991/students/internal/pb/models";
+
+message UserInfoModel {
+    string email  = 1;
+    string name   = 2;
+}

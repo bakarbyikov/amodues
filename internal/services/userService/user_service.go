@@ -7,7 +7,7 @@ import (
 )
 
 type UserStorage interface {
-	GetUserByEmails(
+	GetUserInfoByEmails(
 		ctx context.Context,
 		Emails []string,
 	) ([]*models.UserInfo, error)

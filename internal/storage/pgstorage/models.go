@@ -1,17 +1,13 @@
 package pgstorage
 
-type StudentInfo struct {
-	ID    uint64 `db:"id"`
-	Name  string `db:"name"`
+type UserInfo struct {
 	Email string `db:"email"`
-	Age   uint64 `db:"age"`
+	Name  string `db:"name"`
 }
 
 const (
-	tableName = "studentsInfo"
+	tableName = "userInfo"
 
-	IDСolumnName    = "id"
 	NameСolumnName  = "name"
 	EmailСolumnName = "email"
-	AgeСolumnName   = "age"
 )
