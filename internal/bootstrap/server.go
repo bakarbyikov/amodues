@@ -19,7 +19,10 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-func AppRun(api server.StudentServiceAPI, studentInfoUpsertConsumer *studentsinfoupsertconsumer.StudentInfoUpsertConsumer) {
+func AppRun(
+	api server.StudentServiceAPI,
+	studentInfoUpsertConsumer *studentsinfoupsertconsumer.StudentInfoUpsertConsumer,
+) {
 	go studentInfoUpsertConsumer.Consume(context.Background())
 	go func() {
 		if err := runGRPCServer(api); err != nil {

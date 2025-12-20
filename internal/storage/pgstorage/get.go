@@ -8,7 +8,10 @@ import (
 	"github.com/pkg/errors"
 )
 
-func (storage *PGstorage) GetStudentInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.StudentInfo, error) {
+func (storage *PGstorage) GetStudentInfoByIDs(
+	ctx context.Context,
+	IDs []uint64,
+) ([]*models.StudentInfo, error) {
 	query := storage.getQuery(IDs)
 	queryText, args, err := query.ToSql()
 	if err != nil {

@@ -7,8 +7,14 @@ import (
 )
 
 type StudentStorage interface {
-	GetStudentInfoByIDs(ctx context.Context, IDs []uint64) ([]*models.StudentInfo, error)
-	UpsertStudentInfo(ctx context.Context, studentInfos []*models.StudentInfo) error
+	GetStudentInfoByIDs(
+		ctx context.Context,
+		IDs []uint64,
+	) ([]*models.StudentInfo, error)
+	UpsertStudentInfo(
+		ctx context.Context,
+		studentInfos []*models.StudentInfo,
+	) error
 }
 
 type StudentService struct {

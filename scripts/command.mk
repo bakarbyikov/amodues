@@ -18,5 +18,10 @@ cov:
 mock:
 	mockery
 
+.PHONY: test
+test:
+	go test ./...
+
+.PHONY: run
 run:
 	@./scripts/run.sh

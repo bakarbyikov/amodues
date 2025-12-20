@@ -16,7 +16,11 @@ type StudentInfoUpsertConsumer struct {
 	topicName             string
 }
 
-func NewStudentInfoUpsertConsumer(studentsInfoProcessor studentsInfoProcessor, kafkaBroker []string, topicName string) *StudentInfoUpsertConsumer {
+func NewStudentInfoUpsertConsumer(
+	studentsInfoProcessor studentsInfoProcessor,
+	kafkaBroker []string,
+	topicName string,
+) *StudentInfoUpsertConsumer {
 	return &StudentInfoUpsertConsumer{
 		studentsInfoProcessor: studentsInfoProcessor,
 		kafkaBroker:           kafkaBroker,

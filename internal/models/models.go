@@ -6,3 +6,8 @@ type StudentInfo struct {
 	Email string
 	Age   uint64
 }
+
+type UserInfo struct {
+	Email string
+	Name  string
+}
