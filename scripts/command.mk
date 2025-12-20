@@ -17,3 +17,6 @@ cov:
 .PHONY: mock
 mock:
 	mockery
+
+run:
+	@./scripts/run.sh
