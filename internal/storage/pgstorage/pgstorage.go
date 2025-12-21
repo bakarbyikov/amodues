@@ -38,7 +38,7 @@ func (s *PGstorage) initTables() error {
 	sql := fmt.Sprintf(`
     CREATE TABLE IF NOT EXISTS %v (
         %v VARCHAR(256) PRIMARY KEY,
-        %v VARCHAR(100) NOT NULL,
+        %v VARCHAR(100) NOT NULL
     )`, tableName, EmailСolumnName, NameСolumnName)
 	_, err := s.db.Exec(context.Background(), sql)
 	if err != nil {

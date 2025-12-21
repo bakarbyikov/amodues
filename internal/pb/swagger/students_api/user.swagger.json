@@ -1,12 +1,12 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "students_api/students.proto",
+    "title": "students_api/user.proto",
     "version": "version not set"
   },
   "tags": [
     {
-      "name": "StudentsService"
+      "name": "UserService"
     }
   ],
   "consumes": [
@@ -16,14 +16,14 @@
     "application/json"
   ],
   "paths": {
-    "/studentInfo/get-by-ids": {
+    "/userInfo/get-by-emails": {
       "post": {
-        "operationId": "StudentsService_GetStudentInfoByIDs",
+        "operationId": "UserService_GetUserInfoByEmails",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoByIDsResponse"
+              "$ref": "#/definitions/v1GetUserInfoByEmailsResponse"
             }
           },
           "default": {
@@ -39,23 +39,23 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoByIDsRequest"
+              "$ref": "#/definitions/v1GetUserInfoByEmailsRequest"
             }
           }
         ],
         "tags": [
-          "StudentsService"
+          "UserService"
         ]
       }
     },
-    "/studentInfo/upsert": {
+    "/userInfo/upsert": {
       "post": {
-        "operationId": "StudentsService_UpsertStudentInfos",
+        "operationId": "UserService_UpsertUserInfos",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoUpsertResponce"
+              "$ref": "#/definitions/v1GetUserInfoUpsertResponce"
             }
           },
           "default": {
@@ -71,12 +71,12 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetStudentInfoUpsertRequest"
+              "$ref": "#/definitions/v1GetUserInfoUpsertRequest"
             }
           }
         ],
         "tags": [
-          "StudentsService"
+          "UserService"
         ]
       }
     }
@@ -110,76 +110,52 @@
         }
       }
     },
-    "v1GetStudentInfoByIDsRequest": {
+    "v1GetUserInfoByEmailsRequest": {
       "type": "object",
       "properties": {
-        "ids": {
+        "emails": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "uint64"
+            "type": "string"
           }
         }
       }
     },
-    "v1GetStudentInfoByIDsResponse": {
+    "v1GetUserInfoByEmailsResponse": {
       "type": "object",
       "properties": {
-        "studentInfos": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1StudentsInfoModel"
-          }
-        }
-      }
-    },
-    "v1GetStudentInfoUpsertRequest": {
-      "type": "object",
-      "properties": {
-        "students": {
+        "userInfos": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/v1StudentsUpsertModel"
+            "$ref": "#/definitions/v1UserInfoModel"
           }
         }
       }
     },
-    "v1GetStudentInfoUpsertResponce": {
+    "v1GetUserInfoUpsertRequest": {
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1UserInfoModel"
+          }
+        }
+      }
+    },
+    "v1GetUserInfoUpsertResponce": {
       "type": "object"
     },
-    "v1StudentsInfoModel": {
+    "v1UserInfoModel": {
       "type": "object",
       "properties": {
-        "id": {
-          "type": "string",
-          "format": "uint64"
-        },
-        "name": {
-          "type": "string"
-        },
         "email": {
           "type": "string"
         },
-        "age": {
-          "type": "string",
-          "format": "uint64"
-        }
-      }
-    },
-    "v1StudentsUpsertModel": {
-      "type": "object",
-      "properties": {
         "name": {
           "type": "string"
-        },
-        "email": {
-          "type": "string"
-        },
-        "age": {
-          "type": "string",
-          "format": "uint64"
         }
       }
     }

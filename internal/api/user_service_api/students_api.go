@@ -20,12 +20,12 @@ type userService interface {
 
 // StudentServiceAPI реализует grpc StudentsServiceServer
 type UserServiceAPI struct {
-	students_api.UnimplementedStudentsServiceServer
-	studentService studentService
+	students_api.UnimplementedUserServiceServer
+	userService userService
 }
 
-func NewStudentServiceAPI(studentService studentService) *StudentServiceAPI {
-	return &StudentServiceAPI{
-		studentService: studentService,
+func NewStudentServiceAPI(userService userService) *UserServiceAPI {
+	return &UserServiceAPI{
+		userService: userService,
 	}
 }

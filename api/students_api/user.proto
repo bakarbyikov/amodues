@@ -1,0 +1,38 @@
+syntax = "proto3";
+package students.service.v1;
+
+import "models/user_model.proto";
+option go_package = "github.com/Domenick1991/students/internal/pb/students_api";
+
+import "google/api/annotations.proto";
+
+service UserService {
+   rpc GetUserInfoByEmails (GetUserInfoByEmailsRequest) returns (GetUserInfoByEmailsResponse) {
+        option (google.api.http) = {
+            post: "/userInfo/get-by-emails"
+            body: "*"
+        };
+    }
+
+    rpc UpsertUserInfos (GetUserInfoUpsertRequest) returns (GetUserInfoUpsertResponce) {
+        option (google.api.http) = {
+            post: "/userInfo/upsert"
+            body: "*"
+        };
+    }
+ }
+
+message GetUserInfoByEmailsRequest {
+    repeated string emails = 1;
+}
+
+message GetUserInfoByEmailsResponse {
+    repeated students.models.v1.UserInfoModel user_infos = 1;
+}
+
+message GetUserInfoUpsertRequest {
+    repeated students.models.v1.UserInfoModel users = 1;
+}
+
+message GetUserInfoUpsertResponce {
+}

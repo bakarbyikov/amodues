@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
 export configPath=`readlink -f config.yaml`
-export swaggerPath=`readlink -f internal/pb/swagger/students_api/students.swagger.json`
+export swaggerPath=`readlink -f internal/pb/swagger/students_api/user.swagger.json`
 go run cmd/app/main.go

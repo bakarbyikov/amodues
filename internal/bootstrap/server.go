@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"os"
 
-	server "github.com/Domenick1991/students/internal/api/student_service_api"
+	server "github.com/Domenick1991/students/internal/api/user_service_api"
 
 	"github.com/Domenick1991/students/internal/pb/students_api"
 	"github.com/go-chi/chi/v5"
@@ -19,7 +19,7 @@ import (
 )
 
 func AppRun(
-	api server.StudentServiceAPI,
+	api server.UserServiceAPI,
 ) {
 	go func() {
 		if err := runGRPCServer(api); err != nil {
@@ -32,14 +32,14 @@ func AppRun(
 	}
 }
 
-func runGRPCServer(api server.StudentServiceAPI) error {
+func runGRPCServer(api server.UserServiceAPI) error {
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
 		return err
 	}
 
 	s := grpc.NewServer()
-	students_api.RegisterStudentsServiceServer(s, &api)
+	students_api.RegisterUserServiceServer(s, &api)
 
 	slog.Info("gRPC-server server listening on :50051")
 	return s.Serve(lis)
@@ -67,7 +67,7 @@ func runGatewayServer() error {
 	mux := runtime.NewServeMux()
 	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 
-	err := students_api.RegisterStudentsServiceHandlerFromEndpoint(ctx, mux, ":50051", opts)
+	err := students_api.RegisterUserServiceHandlerFromEndpoint(ctx, mux, ":50051", opts)
 	if err != nil {
 		panic(err)
 	}
