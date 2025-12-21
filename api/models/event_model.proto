@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package  students.models.v1;
+option go_package = "github.com/Domenick1991/students/internal/pb/models";
+
+message EventModel {
+    uint64 id       = 1;
+    string unit     = 2;
+    string topic    = 3;
+    int64  start    = 4;
+    int64  end      = 5;
+    string location = 6;
+    string lecturer = 7;
+    string group    = 8;
+    string type     = 9;
+}
+
+message EventDeleteModel {
+    uint64 id       = 1; 
+}

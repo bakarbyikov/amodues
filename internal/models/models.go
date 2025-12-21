@@ -11,3 +11,15 @@ type UserInfo struct {
 	Email string
 	Name  string
 }
+
+type Event struct {
+	ID       uint64
+	Unit     string
+	Topic    string
+	Start    int64
+	End      int64
+	Location string
+	Lecturer string
+	Group    string
+	Type     string
+}
