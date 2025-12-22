@@ -12,6 +12,11 @@ type UserInfo struct {
 	Name  string
 }
 
+type Mail struct {
+	Reciever string
+	Text     string
+}
+
 type Event struct {
 	ID       uint64
 	Unit     string

@@ -15,3 +15,9 @@ packages:
     <<: *common
     interfaces:
       UserStorage:
+
+  github.com/Domenick1991/students/internal/services/mailService:
+    <<: *common
+    interfaces:
+      EventProducer:
+      ParserService:
