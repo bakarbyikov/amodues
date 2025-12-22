@@ -21,3 +21,8 @@ packages:
     interfaces:
       EventProducer:
       ParserService:
+
+  github.com/Domenick1991/students/internal/services/parserService:
+    <<: *common
+    interfaces:
+      UserService:

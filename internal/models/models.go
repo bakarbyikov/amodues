@@ -1,5 +1,7 @@
 package models
 
+import "fmt"
+
 type StudentInfo struct {
 	ID    uint64
 	Name  string
@@ -15,6 +17,10 @@ type UserInfo struct {
 type Mail struct {
 	Reciever string
 	Text     string
+}
+
+func (s Mail) String() string {
+	return fmt.Sprintf("Mail from %v: %s", s.Reciever, s.Text)
 }
 
 type Event struct {

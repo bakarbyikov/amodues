@@ -27,6 +27,7 @@ type KafkaConfig struct {
 	Port                       int    `yaml:"port"`
 	StudentInfoUpsertTopicName string `yaml:"student_info_upsert_topic_name"`
 	StudentInfoEventTopicName  string `yaml:"student_info_event_topic_name"`
+	MailTopicName              string `yaml:"mail_topic_name"`
 }
 
 type StudentServiceSettings struct {

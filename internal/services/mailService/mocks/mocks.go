@@ -38,12 +38,12 @@ func (_m *EventProducer) EXPECT() *EventProducer_Expecter {
 	return &EventProducer_Expecter{mock: &_m.Mock}
 }
 
-// PostEvents provides a mock function for the type EventProducer
-func (_mock *EventProducer) PostEvents(ctx context.Context, events []*models.Event) error {
+// Produce provides a mock function for the type EventProducer
+func (_mock *EventProducer) Produce(ctx context.Context, events []*models.Event) error {
 	ret := _mock.Called(ctx, events)
 
 	if len(ret) == 0 {
-		panic("no return value specified for PostEvents")
+		panic("no return value specified for Produce")
 	}
 
 	var r0 error
@@ -55,19 +55,19 @@ func (_mock *EventProducer) PostEvents(ctx context.Context, events []*models.Eve
 	return r0
 }
 
-// EventProducer_PostEvents_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'PostEvents'
-type EventProducer_PostEvents_Call struct {
+// EventProducer_Produce_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Produce'
+type EventProducer_Produce_Call struct {
 	*mock.Call
 }
 
-// PostEvents is a helper method to define mock.On call
+// Produce is a helper method to define mock.On call
 //   - ctx context.Context
 //   - events []*models.Event
-func (_e *EventProducer_Expecter) PostEvents(ctx interface{}, events interface{}) *EventProducer_PostEvents_Call {
-	return &EventProducer_PostEvents_Call{Call: _e.mock.On("PostEvents", ctx, events)}
+func (_e *EventProducer_Expecter) Produce(ctx interface{}, events interface{}) *EventProducer_Produce_Call {
+	return &EventProducer_Produce_Call{Call: _e.mock.On("Produce", ctx, events)}
 }
 
-func (_c *EventProducer_PostEvents_Call) Run(run func(ctx context.Context, events []*models.Event)) *EventProducer_PostEvents_Call {
+func (_c *EventProducer_Produce_Call) Run(run func(ctx context.Context, events []*models.Event)) *EventProducer_Produce_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -85,12 +85,12 @@ func (_c *EventProducer_PostEvents_Call) Run(run func(ctx context.Context, event
 	return _c
 }
 
-func (_c *EventProducer_PostEvents_Call) Return(err error) *EventProducer_PostEvents_Call {
+func (_c *EventProducer_Produce_Call) Return(err error) *EventProducer_Produce_Call {
 	_c.Call.Return(err)
 	return _c
 }
 
-func (_c *EventProducer_PostEvents_Call) RunAndReturn(run func(ctx context.Context, events []*models.Event) error) *EventProducer_PostEvents_Call {
+func (_c *EventProducer_Produce_Call) RunAndReturn(run func(ctx context.Context, events []*models.Event) error) *EventProducer_Produce_Call {
 	_c.Call.Return(run)
 	return _c
 }

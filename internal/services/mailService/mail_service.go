@@ -7,7 +7,7 @@ import (
 )
 
 type EventProducer interface {
-	PostEvents(
+	Produce(
 		ctx context.Context,
 		events []*models.Event,
 	) error

@@ -17,11 +17,14 @@ func main() {
 
 	userStorage := bootstrap.InitPGStorage(cfg)
 	userService := bootstrap.InitUserService(userStorage, cfg)
-	// studentsInfoProcessor := bootstrap.InitStudentsInfoProcessor(userService)
-	// studentsinfoupsertconsumer := bootstrap.InitStudentInfoUpsertConsumer(
-	// 	cfg, studentsInfoProcessor,
-	// )
-	studentsApi := bootstrap.InitUserServiceAPI(userService)
+	userApi := bootstrap.InitUserServiceAPI(userService)
 
-	bootstrap.AppRun(*studentsApi)
+	eventProducer := bootstrap.InitEventProducer(cfg)
+	parserService := bootstrap.InitParserService(userService, cfg)
+	mailService := bootstrap.InitMailService(eventProducer, parserService, cfg)
+
+	mailProcessor := bootstrap.InitMailProcessor(mailService)
+	mailConsumer := bootstrap.InitMailConsumer(mailProcessor, cfg)
+
+	bootstrap.AppRun(*userApi, mailConsumer)
 }

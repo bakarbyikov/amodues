@@ -15,5 +15,5 @@ func (s *MailService) Process(
 	if err != nil {
 		return err
 	}
-	return s.eventProducer.PostEvents(ctx, events)
+	return s.eventProducer.Produce(ctx, events)
 }

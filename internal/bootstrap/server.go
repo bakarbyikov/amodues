@@ -9,6 +9,7 @@ import (
 	"os"
 
 	server "github.com/Domenick1991/students/internal/api/user_service_api"
+	mailconsumer "github.com/Domenick1991/students/internal/consumer/mail_consumer"
 
 	"github.com/Domenick1991/students/internal/pb/students_api"
 	"github.com/go-chi/chi/v5"
@@ -20,7 +21,9 @@ import (
 
 func AppRun(
 	api server.UserServiceAPI,
+	mailConsumer *mailconsumer.MailConsumer,
 ) {
+	go mailConsumer.Consume(context.Background())
 	go func() {
 		if err := runGRPCServer(api); err != nil {
 			panic(fmt.Errorf("failed to run gRPC server: %v", err))

@@ -29,7 +29,7 @@ func (s *MailServiceSuite) TestProducerError() {
 		Parse(s.ctx, mails).
 		Return(events, nil)
 	s.eventProducer.EXPECT().
-		PostEvents(s.ctx, events).
+		Produce(s.ctx, events).
 		Return(wantErr)
 
 	err := s.mailservice.Process(s.ctx, mails)
@@ -45,7 +45,7 @@ func (s *MailServiceSuite) TestSuccess() {
 		Parse(s.ctx, mails).
 		Return(events, nil)
 	s.eventProducer.EXPECT().
-		PostEvents(s.ctx, events).
+		Produce(s.ctx, events).
 		Return(nil)
 
 	err := s.mailservice.Process(s.ctx, nil)
