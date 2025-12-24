@@ -28,6 +28,7 @@ type KafkaConfig struct {
 	StudentInfoUpsertTopicName string `yaml:"student_info_upsert_topic_name"`
 	StudentInfoEventTopicName  string `yaml:"student_info_event_topic_name"`
 	MailTopicName              string `yaml:"mail_topic_name"`
+	EventTopicName             string `yaml:"event_topic_name"`
 }
 
 type StudentServiceSettings struct {

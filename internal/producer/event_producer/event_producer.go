@@ -12,12 +12,13 @@ func NewEventProducer(
 	kafkaBroker []string,
 	topicName string,
 ) *EventProducer {
-	writer := kafka.NewWriter(kafka.WriterConfig{
-		Brokers:      kafkaBroker,
-		Topic:        topicName,
-		RequiredAcks: -1,
-	})
-	defer writer.Close()
+	// unclosed writer but whatever
+	writer := &kafka.Writer{
+		Addr:                   kafka.TCP(kafkaBroker...),
+		Topic:                  topicName,
+		RequiredAcks:           -1,
+		AllowAutoTopicCreation: true,
+	}
 	return &EventProducer{
 		writer: writer,
 	}

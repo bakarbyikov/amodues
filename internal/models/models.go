@@ -1,6 +1,9 @@
 package models
 
-import "fmt"
+import (
+	"encoding/json"
+	"fmt"
+)
 
 type StudentInfo struct {
 	ID    uint64
@@ -33,4 +36,9 @@ type Event struct {
 	Lecturer string
 	Group    string
 	Type     string
+}
+
+func (s Event) String() string {
+	oleg, _ := json.Marshal(s)
+	return string(oleg)
 }

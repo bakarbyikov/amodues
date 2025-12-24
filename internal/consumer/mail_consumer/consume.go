@@ -25,6 +25,7 @@ func (c *MailConsumer) Consume(ctx context.Context) {
 		if err != nil {
 			slog.Error("MailConsumer.consume error", "error", err.Error())
 		}
+		slog.Info("Got", "message", msg.Value)
 		var mail *models.Mail
 		err = json.Unmarshal(msg.Value, &mail)
 		if err != nil {

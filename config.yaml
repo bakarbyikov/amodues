@@ -12,6 +12,7 @@ kafka:
   student_info_upsert_topic_name: "studens_info_upsert"
   student_info_event_topic_name: "studens_info_event"
   mail_topic_name: "mail"
+  event_topic_name: "event"
 
 StudentServiceSettings:
   minNameLen: 1

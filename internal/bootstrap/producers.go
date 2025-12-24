@@ -16,6 +16,6 @@ func InitEventProducer(
 
 	return eventproducer.NewEventProducer(
 		kafkaBrockers,
-		cfg.Kafka.StudentInfoUpsertTopicName,
+		cfg.Kafka.EventTopicName,
 	)
 }
