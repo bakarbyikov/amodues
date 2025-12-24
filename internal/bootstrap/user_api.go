@@ -8,5 +8,5 @@ import (
 func InitUserServiceAPI(
 	userService *userService.UserService,
 ) *server.UserServiceAPI {
-	return server.NewStudentServiceAPI(userService)
+	return server.NewUserServiceAPI(userService)
 }

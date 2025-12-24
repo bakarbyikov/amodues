@@ -29,16 +29,11 @@ func (s *ParserServiceSuite) TestEmptyMail() {
 			Text:     "",
 		},
 	}
-	userInfos := []*models.UserInfo{
-		{
-			Email: "MyMail@addres.com",
-			Name:  "Oleg",
-		},
-	}
+	usernames := []string{"Oleg"}
 
 	s.userService.EXPECT().
 		GetUserInfoByEmails(s.ctx, mails[0].Reciever).
-		Return(userInfos, nil)
+		Return(&usernames, nil)
 
 	_, err := s.parserService.Parse(s.ctx, mails)
 

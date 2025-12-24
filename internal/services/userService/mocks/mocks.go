@@ -39,27 +39,27 @@ func (_m *UserStorage) EXPECT() *UserStorage_Expecter {
 }
 
 // GetUserInfoByEmails provides a mock function for the type UserStorage
-func (_mock *UserStorage) GetUserInfoByEmails(ctx context.Context, Emails []string) ([]*models.UserInfo, error) {
-	ret := _mock.Called(ctx, Emails)
+func (_mock *UserStorage) GetUserInfoByEmails(ctx context.Context, emails []string) (*[]string, error) {
+	ret := _mock.Called(ctx, emails)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetUserInfoByEmails")
 	}
 
-	var r0 []*models.UserInfo
+	var r0 *[]string
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) ([]*models.UserInfo, error)); ok {
-		return returnFunc(ctx, Emails)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) (*[]string, error)); ok {
+		return returnFunc(ctx, emails)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) []*models.UserInfo); ok {
-		r0 = returnFunc(ctx, Emails)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) *[]string); ok {
+		r0 = returnFunc(ctx, emails)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]*models.UserInfo)
+			r0 = ret.Get(0).(*[]string)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context, []string) error); ok {
-		r1 = returnFunc(ctx, Emails)
+		r1 = returnFunc(ctx, emails)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -73,12 +73,12 @@ type UserStorage_GetUserInfoByEmails_Call struct {
 
 // GetUserInfoByEmails is a helper method to define mock.On call
 //   - ctx context.Context
-//   - Emails []string
-func (_e *UserStorage_Expecter) GetUserInfoByEmails(ctx interface{}, Emails interface{}) *UserStorage_GetUserInfoByEmails_Call {
-	return &UserStorage_GetUserInfoByEmails_Call{Call: _e.mock.On("GetUserInfoByEmails", ctx, Emails)}
+//   - emails []string
+func (_e *UserStorage_Expecter) GetUserInfoByEmails(ctx interface{}, emails interface{}) *UserStorage_GetUserInfoByEmails_Call {
+	return &UserStorage_GetUserInfoByEmails_Call{Call: _e.mock.On("GetUserInfoByEmails", ctx, emails)}
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) Run(run func(ctx context.Context, Emails []string)) *UserStorage_GetUserInfoByEmails_Call {
+func (_c *UserStorage_GetUserInfoByEmails_Call) Run(run func(ctx context.Context, emails []string)) *UserStorage_GetUserInfoByEmails_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -96,12 +96,12 @@ func (_c *UserStorage_GetUserInfoByEmails_Call) Run(run func(ctx context.Context
 	return _c
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) Return(userInfos []*models.UserInfo, err error) *UserStorage_GetUserInfoByEmails_Call {
-	_c.Call.Return(userInfos, err)
+func (_c *UserStorage_GetUserInfoByEmails_Call) Return(strings *[]string, err error) *UserStorage_GetUserInfoByEmails_Call {
+	_c.Call.Return(strings, err)
 	return _c
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, Emails []string) ([]*models.UserInfo, error)) *UserStorage_GetUserInfoByEmails_Call {
+func (_c *UserStorage_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, emails []string) (*[]string, error)) *UserStorage_GetUserInfoByEmails_Call {
 	_c.Call.Return(run)
 	return _c
 }

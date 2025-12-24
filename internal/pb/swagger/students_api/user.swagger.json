@@ -18,12 +18,12 @@
   "paths": {
     "/userInfo/get-by-emails": {
       "post": {
-        "operationId": "UserService_GetUserInfoByEmails",
+        "operationId": "UserService_GetUsernamesByEmails",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetUserInfoByEmailsResponse"
+              "$ref": "#/definitions/v1GetUsernamesByEmailsResponse"
             }
           },
           "default": {
@@ -39,7 +39,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetUserInfoByEmailsRequest"
+              "$ref": "#/definitions/v1GetUsernamesByEmailsRequest"
             }
           }
         ],
@@ -110,29 +110,6 @@
         }
       }
     },
-    "v1GetUserInfoByEmailsRequest": {
-      "type": "object",
-      "properties": {
-        "emails": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "v1GetUserInfoByEmailsResponse": {
-      "type": "object",
-      "properties": {
-        "userInfos": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1UserInfoModel"
-          }
-        }
-      }
-    },
     "v1GetUserInfoUpsertRequest": {
       "type": "object",
       "properties": {
@@ -147,6 +124,28 @@
     },
     "v1GetUserInfoUpsertResponce": {
       "type": "object"
+    },
+    "v1GetUsernamesByEmailsRequest": {
+      "type": "object",
+      "properties": {
+        "emails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "v1GetUsernamesByEmailsResponse": {
+      "type": "object",
+      "properties": {
+        "usernames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     },
     "v1UserInfoModel": {
       "type": "object",

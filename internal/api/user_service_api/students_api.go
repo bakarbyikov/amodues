@@ -11,7 +11,7 @@ type userService interface {
 	GetUserInfoByEmails(
 		ctx context.Context,
 		Emails []string,
-	) ([]*models.UserInfo, error)
+	) (*[]string, error)
 	UpsertUserInfo(
 		ctx context.Context,
 		userInfos []*models.UserInfo,
@@ -24,7 +24,7 @@ type UserServiceAPI struct {
 	userService userService
 }
 
-func NewStudentServiceAPI(userService userService) *UserServiceAPI {
+func NewUserServiceAPI(userService userService) *UserServiceAPI {
 	return &UserServiceAPI{
 		userService: userService,
 	}

@@ -9,8 +9,8 @@ import (
 type UserStorage interface {
 	GetUserInfoByEmails(
 		ctx context.Context,
-		Emails []string,
-	) ([]*models.UserInfo, error)
+		emails []string,
+	) (*[]string, error)
 	UpsertUserInfo(
 		ctx context.Context,
 		userInfos []*models.UserInfo,

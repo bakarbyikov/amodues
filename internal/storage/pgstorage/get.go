@@ -3,16 +3,15 @@ package pgstorage
 import (
 	"context"
 
-	"github.com/Domenick1991/students/internal/models"
 	"github.com/Masterminds/squirrel"
 	"github.com/pkg/errors"
 )
 
-func (storage *PGstorage) GetUserInfoByEmails(
+func (storage *PGstorage) getUsernameByEmail(
 	ctx context.Context,
-	Emails []string,
-) ([]*models.UserInfo, error) {
-	query := storage.getQuery(Emails)
+	email string,
+) (*string, error) {
+	query := storage.getQuery(email)
 	queryText, args, err := query.ToSql()
 	if err != nil {
 		return nil, errors.Wrap(err, "generate query error")
@@ -21,22 +20,36 @@ func (storage *PGstorage) GetUserInfoByEmails(
 	if err != nil {
 		return nil, errors.Wrap(err, "quering error")
 	}
-	var users []*models.UserInfo
-	for rows.Next() {
-		var s models.UserInfo
-		if err := rows.Scan(&s.Email, &s.Name); err != nil {
-			return nil, errors.Wrap(err, "failed to scan row")
-		}
-		users = append(users, &s)
+	if !rows.Next() {
+		return nil, errors.New("can't find user")
 	}
-	return users, nil
+	var name string
+	if err := rows.Scan(&name); err != nil {
+		return nil, errors.Wrap(err, "failed to scan row")
+	}
+	return &name, nil
 }
 
-func (storage *PGstorage) getQuery(Emails []string) squirrel.Sqlizer {
+func (storage *PGstorage) GetUserInfoByEmails(
+	ctx context.Context,
+	emails []string,
+) (*[]string, error) {
+	names := make([]string, len(emails))
+	for i, email := range emails {
+		name, err := storage.getUsernameByEmail(ctx, email)
+		if err != nil {
+			return nil, errors.Wrap(err, "get user by email error")
+		}
+		names[i] = *name
+	}
+	return &names, nil
+}
+
+func (storage *PGstorage) getQuery(Email string) squirrel.Sqlizer {
 	q := squirrel.
-		Select(EmailСolumnName, NameСolumnName).
+		Select(NameСolumnName).
 		From(tableName).
-		Where(squirrel.Eq{EmailСolumnName: Emails}).
+		Where(squirrel.Eq{EmailСolumnName: Email}).
 		PlaceholderFormat(squirrel.Dollar)
 	return q
 }

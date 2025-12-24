@@ -7,7 +7,6 @@ package mocks
 import (
 	"context"
 
-	"github.com/Domenick1991/students/internal/models"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -39,23 +38,23 @@ func (_m *UserService) EXPECT() *UserService_Expecter {
 }
 
 // GetUserInfoByEmails provides a mock function for the type UserService
-func (_mock *UserService) GetUserInfoByEmails(ctx context.Context, Emails []string) ([]*models.UserInfo, error) {
+func (_mock *UserService) GetUserInfoByEmails(ctx context.Context, Emails []string) (*[]string, error) {
 	ret := _mock.Called(ctx, Emails)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetUserInfoByEmails")
 	}
 
-	var r0 []*models.UserInfo
+	var r0 *[]string
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) ([]*models.UserInfo, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) (*[]string, error)); ok {
 		return returnFunc(ctx, Emails)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) []*models.UserInfo); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) *[]string); ok {
 		r0 = returnFunc(ctx, Emails)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]*models.UserInfo)
+			r0 = ret.Get(0).(*[]string)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context, []string) error); ok {
@@ -96,12 +95,12 @@ func (_c *UserService_GetUserInfoByEmails_Call) Run(run func(ctx context.Context
 	return _c
 }
 
-func (_c *UserService_GetUserInfoByEmails_Call) Return(userInfos []*models.UserInfo, err error) *UserService_GetUserInfoByEmails_Call {
-	_c.Call.Return(userInfos, err)
+func (_c *UserService_GetUserInfoByEmails_Call) Return(strings *[]string, err error) *UserService_GetUserInfoByEmails_Call {
+	_c.Call.Return(strings, err)
 	return _c
 }
 
-func (_c *UserService_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, Emails []string) ([]*models.UserInfo, error)) *UserService_GetUserInfoByEmails_Call {
+func (_c *UserService_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, Emails []string) (*[]string, error)) *UserService_GetUserInfoByEmails_Call {
 	_c.Call.Return(run)
 	return _c
 }
