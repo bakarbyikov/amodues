@@ -5,11 +5,10 @@ import (
 
 	"github.com/Domenick1991/students/config"
 	"github.com/Domenick1991/students/internal/services/userService"
-	"github.com/Domenick1991/students/internal/storage/pgstorage"
 )
 
 func InitUserService(
-	storage *pgstorage.PGstorage,
+	storage userService.UserStorage,
 	cfg *config.Config,
 ) *userService.UserService {
 	return userService.NewUserService(

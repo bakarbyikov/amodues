@@ -8,10 +8,10 @@ import (
 )
 
 type userService interface {
-	GetUserInfoByEmails(
+	GetUsernames(
 		ctx context.Context,
-		Emails []string,
-	) (*[]string, error)
+		emails ...string,
+	) ([]string, error)
 	UpsertUserInfo(
 		ctx context.Context,
 		userInfos []*models.UserInfo,

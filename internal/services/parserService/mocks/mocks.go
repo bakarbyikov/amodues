@@ -38,7 +38,7 @@ func (_m *UserService) EXPECT() *UserService_Expecter {
 }
 
 // GetUserInfoByEmails provides a mock function for the type UserService
-func (_mock *UserService) GetUserInfoByEmails(ctx context.Context, Emails []string) (*[]string, error) {
+func (_mock *UserService) GetUserInfoByEmails(ctx context.Context, Emails *[]string) (*[]string, error) {
 	ret := _mock.Called(ctx, Emails)
 
 	if len(ret) == 0 {
@@ -47,17 +47,17 @@ func (_mock *UserService) GetUserInfoByEmails(ctx context.Context, Emails []stri
 
 	var r0 *[]string
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) (*[]string, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) (*[]string, error)); ok {
 		return returnFunc(ctx, Emails)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) *[]string); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) *[]string); ok {
 		r0 = returnFunc(ctx, Emails)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*[]string)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []string) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *[]string) error); ok {
 		r1 = returnFunc(ctx, Emails)
 	} else {
 		r1 = ret.Error(1)
@@ -72,20 +72,20 @@ type UserService_GetUserInfoByEmails_Call struct {
 
 // GetUserInfoByEmails is a helper method to define mock.On call
 //   - ctx context.Context
-//   - Emails []string
+//   - Emails *[]string
 func (_e *UserService_Expecter) GetUserInfoByEmails(ctx interface{}, Emails interface{}) *UserService_GetUserInfoByEmails_Call {
 	return &UserService_GetUserInfoByEmails_Call{Call: _e.mock.On("GetUserInfoByEmails", ctx, Emails)}
 }
 
-func (_c *UserService_GetUserInfoByEmails_Call) Run(run func(ctx context.Context, Emails []string)) *UserService_GetUserInfoByEmails_Call {
+func (_c *UserService_GetUserInfoByEmails_Call) Run(run func(ctx context.Context, Emails *[]string)) *UserService_GetUserInfoByEmails_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 []string
+		var arg1 *[]string
 		if args[1] != nil {
-			arg1 = args[1].([]string)
+			arg1 = args[1].(*[]string)
 		}
 		run(
 			arg0,
@@ -100,7 +100,7 @@ func (_c *UserService_GetUserInfoByEmails_Call) Return(strings *[]string, err er
 	return _c
 }
 
-func (_c *UserService_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, Emails []string) (*[]string, error)) *UserService_GetUserInfoByEmails_Call {
+func (_c *UserService_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, Emails *[]string) (*[]string, error)) *UserService_GetUserInfoByEmails_Call {
 	_c.Call.Return(run)
 	return _c
 }

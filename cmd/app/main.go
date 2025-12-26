@@ -15,13 +15,15 @@ func main() {
 		panic(fmt.Sprintf("ошибка парсинга конфига, %v", err))
 	}
 
-	userStorage := bootstrap.InitPGStorage(cfg)
+	cache := bootstrap.InitRedisStorage(cfg)
+	pg := bootstrap.InitPGStorage(cfg)
+	userStorage := bootstrap.InitCachedStorage(cfg, pg, cache)
 	userService := bootstrap.InitUserService(userStorage, cfg)
 	userApi := bootstrap.InitUserServiceAPI(userService)
 
 	eventProducer := bootstrap.InitEventProducer(cfg)
-	parserService := bootstrap.InitParserService(userService, cfg)
-	mailService := bootstrap.InitMailService(eventProducer, parserService, cfg)
+	parserService := bootstrap.InitParserService(cfg)
+	mailService := bootstrap.InitMailService(eventProducer, parserService, userService, cfg)
 
 	mailProcessor := bootstrap.InitMailProcessor(mailService)
 	mailConsumer := bootstrap.InitMailConsumer(mailProcessor, cfg)

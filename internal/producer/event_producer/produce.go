@@ -3,31 +3,28 @@ package eventproducer
 import (
 	"context"
 	"encoding/json"
-	"log/slog"
 
 	"github.com/Domenick1991/students/internal/models"
+	"github.com/pkg/errors"
 	"github.com/segmentio/kafka-go"
 )
 
 func (c *EventProducer) Produce(
 	ctx context.Context,
-	events []*models.Event,
+	events *models.UserEvents,
 ) error {
-	slog.Info("Producing", "events", events)
-	messages := make([]kafka.Message, len(events))
-	for i, event := range events {
-		value, err := json.Marshal(event)
-		if err != nil {
-			slog.Error("EventProducer.produce error", "error", err.Error())
-			return err
-		}
-		messages[i] = kafka.Message{
-			Value: value,
-		}
-	}
-	err := c.writer.WriteMessages(ctx, messages...)
+	value, err := json.Marshal(events)
 	if err != nil {
-		slog.Error("EventProducer.produce write error", "error", err.Error())
+		return errors.Wrap(err, "Serialising error")
 	}
-	return err
+	message := kafka.Message{
+		Value: value,
+	}
+
+	err = c.writer.WriteMessages(ctx, message)
+	if err != nil {
+		return errors.Wrap(err, "Writer error")
+	}
+
+	return nil
 }

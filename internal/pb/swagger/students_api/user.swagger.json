@@ -16,14 +16,14 @@
     "application/json"
   ],
   "paths": {
-    "/userInfo/get-by-emails": {
+    "/userInfo/get-usernames": {
       "post": {
-        "operationId": "UserService_GetUsernamesByEmails",
+        "operationId": "UserService_GetUsernames",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1GetUsernamesByEmailsResponse"
+              "$ref": "#/definitions/v1GetUsernamesResponse"
             }
           },
           "default": {
@@ -39,7 +39,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1GetUsernamesByEmailsRequest"
+              "$ref": "#/definitions/v1GetUsernamesRequest"
             }
           }
         ],
@@ -125,7 +125,7 @@
     "v1GetUserInfoUpsertResponce": {
       "type": "object"
     },
-    "v1GetUsernamesByEmailsRequest": {
+    "v1GetUsernamesRequest": {
       "type": "object",
       "properties": {
         "emails": {
@@ -136,7 +136,7 @@
         }
       }
     },
-    "v1GetUsernamesByEmailsResponse": {
+    "v1GetUsernamesResponse": {
       "type": "object",
       "properties": {
         "usernames": {

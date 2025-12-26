@@ -19,15 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_GetUsernamesByEmails_FullMethodName = "/students.service.v1.UserService/GetUsernamesByEmails"
-	UserService_UpsertUserInfos_FullMethodName      = "/students.service.v1.UserService/UpsertUserInfos"
+	UserService_GetUsernames_FullMethodName    = "/students.service.v1.UserService/GetUsernames"
+	UserService_UpsertUserInfos_FullMethodName = "/students.service.v1.UserService/UpsertUserInfos"
 )
 
 // UserServiceClient is the client API for UserService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type UserServiceClient interface {
-	GetUsernamesByEmails(ctx context.Context, in *GetUsernamesByEmailsRequest, opts ...grpc.CallOption) (*GetUsernamesByEmailsResponse, error)
+	GetUsernames(ctx context.Context, in *GetUsernamesRequest, opts ...grpc.CallOption) (*GetUsernamesResponse, error)
 	UpsertUserInfos(ctx context.Context, in *GetUserInfoUpsertRequest, opts ...grpc.CallOption) (*GetUserInfoUpsertResponce, error)
 }
 
@@ -39,10 +39,10 @@ func NewUserServiceClient(cc grpc.ClientConnInterface) UserServiceClient {
 	return &userServiceClient{cc}
 }
 
-func (c *userServiceClient) GetUsernamesByEmails(ctx context.Context, in *GetUsernamesByEmailsRequest, opts ...grpc.CallOption) (*GetUsernamesByEmailsResponse, error) {
+func (c *userServiceClient) GetUsernames(ctx context.Context, in *GetUsernamesRequest, opts ...grpc.CallOption) (*GetUsernamesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetUsernamesByEmailsResponse)
-	err := c.cc.Invoke(ctx, UserService_GetUsernamesByEmails_FullMethodName, in, out, cOpts...)
+	out := new(GetUsernamesResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUsernames_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -63,7 +63,7 @@ func (c *userServiceClient) UpsertUserInfos(ctx context.Context, in *GetUserInfo
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
 type UserServiceServer interface {
-	GetUsernamesByEmails(context.Context, *GetUsernamesByEmailsRequest) (*GetUsernamesByEmailsResponse, error)
+	GetUsernames(context.Context, *GetUsernamesRequest) (*GetUsernamesResponse, error)
 	UpsertUserInfos(context.Context, *GetUserInfoUpsertRequest) (*GetUserInfoUpsertResponce, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
@@ -75,8 +75,8 @@ type UserServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedUserServiceServer struct{}
 
-func (UnimplementedUserServiceServer) GetUsernamesByEmails(context.Context, *GetUsernamesByEmailsRequest) (*GetUsernamesByEmailsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetUsernamesByEmails not implemented")
+func (UnimplementedUserServiceServer) GetUsernames(context.Context, *GetUsernamesRequest) (*GetUsernamesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUsernames not implemented")
 }
 func (UnimplementedUserServiceServer) UpsertUserInfos(context.Context, *GetUserInfoUpsertRequest) (*GetUserInfoUpsertResponce, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpsertUserInfos not implemented")
@@ -102,20 +102,20 @@ func RegisterUserServiceServer(s grpc.ServiceRegistrar, srv UserServiceServer) {
 	s.RegisterService(&UserService_ServiceDesc, srv)
 }
 
-func _UserService_GetUsernamesByEmails_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUsernamesByEmailsRequest)
+func _UserService_GetUsernames_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUsernamesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UserServiceServer).GetUsernamesByEmails(ctx, in)
+		return srv.(UserServiceServer).GetUsernames(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UserService_GetUsernamesByEmails_FullMethodName,
+		FullMethod: UserService_GetUsernames_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).GetUsernamesByEmails(ctx, req.(*GetUsernamesByEmailsRequest))
+		return srv.(UserServiceServer).GetUsernames(ctx, req.(*GetUsernamesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -146,8 +146,8 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*UserServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GetUsernamesByEmails",
-			Handler:    _UserService_GetUsernamesByEmails_Handler,
+			MethodName: "GetUsernames",
+			Handler:    _UserService_GetUsernames_Handler,
 		},
 		{
 			MethodName: "UpsertUserInfos",

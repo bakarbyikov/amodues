@@ -7,11 +7,11 @@ import (
 	"github.com/pkg/errors"
 )
 
-func (storage *PGstorage) getUsernameByEmail(
+func (storage *PGstorage) getUsername(
 	ctx context.Context,
 	email string,
 ) (*string, error) {
-	query := storage.getQuery(email)
+	query := storage.getUsernameQuery(email)
 	queryText, args, err := query.ToSql()
 	if err != nil {
 		return nil, errors.Wrap(err, "generate query error")
@@ -30,22 +30,22 @@ func (storage *PGstorage) getUsernameByEmail(
 	return &name, nil
 }
 
-func (storage *PGstorage) GetUserInfoByEmails(
+func (storage *PGstorage) GetUsernames(
 	ctx context.Context,
-	emails []string,
-) (*[]string, error) {
+	emails ...string,
+) ([]string, error) {
 	names := make([]string, len(emails))
 	for i, email := range emails {
-		name, err := storage.getUsernameByEmail(ctx, email)
+		name, err := storage.getUsername(ctx, email)
 		if err != nil {
-			return nil, errors.Wrap(err, "get user by email error")
+			return nil, err
 		}
 		names[i] = *name
 	}
-	return &names, nil
+	return names, nil
 }
 
-func (storage *PGstorage) getQuery(Email string) squirrel.Sqlizer {
+func (storage *PGstorage) getUsernameQuery(Email string) squirrel.Sqlizer {
 	q := squirrel.
 		Select(NameСolumnName).
 		From(tableName).

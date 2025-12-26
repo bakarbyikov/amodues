@@ -7,13 +7,13 @@ import (
 )
 
 type UserStorage interface {
-	GetUserInfoByEmails(
+	GetUsernames(
 		ctx context.Context,
-		emails []string,
-	) (*[]string, error)
-	UpsertUserInfo(
+		emails ...string,
+	) ([]string, error)
+	SetUsers(
 		ctx context.Context,
-		userInfos []*models.UserInfo,
+		users []*models.UserInfo,
 	) error
 }
 

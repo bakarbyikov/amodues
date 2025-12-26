@@ -11,6 +11,7 @@ type Config struct {
 	Database               DatabaseConfig         `yaml:"database"`
 	Kafka                  KafkaConfig            `yaml:"kafka"`
 	StudentServiceSettings StudentServiceSettings `yaml:"StudentServiceSettings"`
+	Redis                  RedisConfig            `yaml:"redis"`
 }
 
 type DatabaseConfig struct {
@@ -29,6 +30,12 @@ type KafkaConfig struct {
 	StudentInfoEventTopicName  string `yaml:"student_info_event_topic_name"`
 	MailTopicName              string `yaml:"mail_topic_name"`
 	EventTopicName             string `yaml:"event_topic_name"`
+}
+
+type RedisConfig struct {
+	Host string `yaml:"host"`
+	Port int    `yaml:"port"`
+	DB   int    `yalp:"db"`
 }
 
 type StudentServiceSettings struct {

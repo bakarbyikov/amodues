@@ -13,5 +13,5 @@ func (s *UserService) UpsertUserInfo(
 	if err := s.validateInfo(userInfos); err != nil {
 		return err
 	}
-	return s.userStorage.UpsertUserInfo(ctx, userInfos)
+	return s.userStorage.SetUsers(ctx, userInfos)
 }

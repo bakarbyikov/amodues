@@ -1,4 +1,4 @@
-package userService
+package userservice
 
 import (
 	"errors"
@@ -15,7 +15,7 @@ func (s *UserServiceSuite) TestUpsertSuccess() {
 		},
 	}
 
-	s.userStorage.EXPECT().UpsertUserInfo(s.ctx, userInfos).Return(nil)
+	s.userStorage.EXPECT().SetUsers(s.ctx, userInfos).Return(nil)
 
 	err := s.userService.UpsertUserInfo(s.ctx, userInfos)
 
@@ -31,7 +31,7 @@ func (s *UserServiceSuite) TestUpsertStorageError() {
 	}
 	wantErr := errors.New("error")
 
-	s.userStorage.EXPECT().UpsertUserInfo(s.ctx, userInfos).Return(wantErr)
+	s.userStorage.EXPECT().SetUsers(s.ctx, userInfos).Return(wantErr)
 
 	err := s.userService.UpsertUserInfo(s.ctx, userInfos)
 

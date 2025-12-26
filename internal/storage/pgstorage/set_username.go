@@ -9,11 +9,11 @@ import (
 	"github.com/samber/lo"
 )
 
-func (storage *PGstorage) UpsertUserInfo(
+func (storage *PGstorage) SetUsers(
 	ctx context.Context,
 	userInfos []*models.UserInfo,
 ) error {
-	query := storage.upsertQuery(userInfos)
+	query := storage.setQuery(userInfos)
 	queryText, args, err := query.ToSql()
 	if err != nil {
 		return errors.Wrap(err, "generate query error")
@@ -25,7 +25,7 @@ func (storage *PGstorage) UpsertUserInfo(
 	return err
 }
 
-func (storage *PGstorage) upsertQuery(
+func (storage *PGstorage) setQuery(
 	userInfos []*models.UserInfo,
 ) squirrel.Sqlizer {
 	infos := lo.Map(userInfos, func(

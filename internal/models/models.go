@@ -42,3 +42,8 @@ func (s Event) String() string {
 	oleg, _ := json.Marshal(s)
 	return string(oleg)
 }
+
+type UserEvents struct {
+	Username string
+	Events   []*Event
+}

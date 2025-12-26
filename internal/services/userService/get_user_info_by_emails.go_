@@ -1,4 +1,4 @@
-package userService
+package userservice
 
 import (
 	"context"
@@ -6,7 +6,7 @@ import (
 
 func (s *UserService) GetUserInfoByEmails(
 	ctx context.Context,
-	Emails []string,
+	Emails *[]string,
 ) (*[]string, error) {
-	return s.userStorage.GetUserInfoByEmails(ctx, Emails)
+	return s.userStorage.GetUsernames(ctx, Emails)
 }

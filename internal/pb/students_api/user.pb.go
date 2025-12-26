@@ -23,27 +23,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type GetUsernamesByEmailsRequest struct {
+type GetUsernamesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Emails        []string               `protobuf:"bytes,1,rep,name=emails,proto3" json:"emails,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetUsernamesByEmailsRequest) Reset() {
-	*x = GetUsernamesByEmailsRequest{}
+func (x *GetUsernamesRequest) Reset() {
+	*x = GetUsernamesRequest{}
 	mi := &file_students_api_user_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetUsernamesByEmailsRequest) String() string {
+func (x *GetUsernamesRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetUsernamesByEmailsRequest) ProtoMessage() {}
+func (*GetUsernamesRequest) ProtoMessage() {}
 
-func (x *GetUsernamesByEmailsRequest) ProtoReflect() protoreflect.Message {
+func (x *GetUsernamesRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_students_api_user_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -55,39 +55,39 @@ func (x *GetUsernamesByEmailsRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetUsernamesByEmailsRequest.ProtoReflect.Descriptor instead.
-func (*GetUsernamesByEmailsRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetUsernamesRequest.ProtoReflect.Descriptor instead.
+func (*GetUsernamesRequest) Descriptor() ([]byte, []int) {
 	return file_students_api_user_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GetUsernamesByEmailsRequest) GetEmails() []string {
+func (x *GetUsernamesRequest) GetEmails() []string {
 	if x != nil {
 		return x.Emails
 	}
 	return nil
 }
 
-type GetUsernamesByEmailsResponse struct {
+type GetUsernamesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Usernames     []string               `protobuf:"bytes,1,rep,name=usernames,proto3" json:"usernames,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetUsernamesByEmailsResponse) Reset() {
-	*x = GetUsernamesByEmailsResponse{}
+func (x *GetUsernamesResponse) Reset() {
+	*x = GetUsernamesResponse{}
 	mi := &file_students_api_user_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetUsernamesByEmailsResponse) String() string {
+func (x *GetUsernamesResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetUsernamesByEmailsResponse) ProtoMessage() {}
+func (*GetUsernamesResponse) ProtoMessage() {}
 
-func (x *GetUsernamesByEmailsResponse) ProtoReflect() protoreflect.Message {
+func (x *GetUsernamesResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_students_api_user_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -99,12 +99,12 @@ func (x *GetUsernamesByEmailsResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetUsernamesByEmailsResponse.ProtoReflect.Descriptor instead.
-func (*GetUsernamesByEmailsResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetUsernamesResponse.ProtoReflect.Descriptor instead.
+func (*GetUsernamesResponse) Descriptor() ([]byte, []int) {
 	return file_students_api_user_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetUsernamesByEmailsResponse) GetUsernames() []string {
+func (x *GetUsernamesResponse) GetUsernames() []string {
 	if x != nil {
 		return x.Usernames
 	}
@@ -195,16 +195,16 @@ var File_students_api_user_proto protoreflect.FileDescriptor
 
 const file_students_api_user_proto_rawDesc = "" +
 	"\n" +
-	"\x17students_api/user.proto\x12\x13students.service.v1\x1a\x17models/user_model.proto\x1a\x1cgoogle/api/annotations.proto\"5\n" +
-	"\x1bGetUsernamesByEmailsRequest\x12\x16\n" +
-	"\x06emails\x18\x01 \x03(\tR\x06emails\"<\n" +
-	"\x1cGetUsernamesByEmailsResponse\x12\x1c\n" +
+	"\x17students_api/user.proto\x12\x13students.service.v1\x1a\x17models/user_model.proto\x1a\x1cgoogle/api/annotations.proto\"-\n" +
+	"\x13GetUsernamesRequest\x12\x16\n" +
+	"\x06emails\x18\x01 \x03(\tR\x06emails\"4\n" +
+	"\x14GetUsernamesResponse\x12\x1c\n" +
 	"\tusernames\x18\x01 \x03(\tR\tusernames\"S\n" +
 	"\x18GetUserInfoUpsertRequest\x127\n" +
 	"\x05users\x18\x01 \x03(\v2!.students.models.v1.UserInfoModelR\x05users\"\x1b\n" +
-	"\x19GetUserInfoUpsertResponce2\xbf\x02\n" +
-	"\vUserService\x12\x9f\x01\n" +
-	"\x14GetUsernamesByEmails\x120.students.service.v1.GetUsernamesByEmailsRequest\x1a1.students.service.v1.GetUsernamesByEmailsResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/userInfo/get-by-emails\x12\x8d\x01\n" +
+	"\x19GetUserInfoUpsertResponce2\xa7\x02\n" +
+	"\vUserService\x12\x87\x01\n" +
+	"\fGetUsernames\x12(.students.service.v1.GetUsernamesRequest\x1a).students.service.v1.GetUsernamesResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/userInfo/get-usernames\x12\x8d\x01\n" +
 	"\x0fUpsertUserInfos\x12-.students.service.v1.GetUserInfoUpsertRequest\x1a..students.service.v1.GetUserInfoUpsertResponce\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/userInfo/upsertB;Z9github.com/Domenick1991/students/internal/pb/students_apib\x06proto3"
 
 var (
@@ -221,17 +221,17 @@ func file_students_api_user_proto_rawDescGZIP() []byte {
 
 var file_students_api_user_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_students_api_user_proto_goTypes = []any{
-	(*GetUsernamesByEmailsRequest)(nil),  // 0: students.service.v1.GetUsernamesByEmailsRequest
-	(*GetUsernamesByEmailsResponse)(nil), // 1: students.service.v1.GetUsernamesByEmailsResponse
-	(*GetUserInfoUpsertRequest)(nil),     // 2: students.service.v1.GetUserInfoUpsertRequest
-	(*GetUserInfoUpsertResponce)(nil),    // 3: students.service.v1.GetUserInfoUpsertResponce
-	(*models.UserInfoModel)(nil),         // 4: students.models.v1.UserInfoModel
+	(*GetUsernamesRequest)(nil),       // 0: students.service.v1.GetUsernamesRequest
+	(*GetUsernamesResponse)(nil),      // 1: students.service.v1.GetUsernamesResponse
+	(*GetUserInfoUpsertRequest)(nil),  // 2: students.service.v1.GetUserInfoUpsertRequest
+	(*GetUserInfoUpsertResponce)(nil), // 3: students.service.v1.GetUserInfoUpsertResponce
+	(*models.UserInfoModel)(nil),      // 4: students.models.v1.UserInfoModel
 }
 var file_students_api_user_proto_depIdxs = []int32{
 	4, // 0: students.service.v1.GetUserInfoUpsertRequest.users:type_name -> students.models.v1.UserInfoModel
-	0, // 1: students.service.v1.UserService.GetUsernamesByEmails:input_type -> students.service.v1.GetUsernamesByEmailsRequest
+	0, // 1: students.service.v1.UserService.GetUsernames:input_type -> students.service.v1.GetUsernamesRequest
 	2, // 2: students.service.v1.UserService.UpsertUserInfos:input_type -> students.service.v1.GetUserInfoUpsertRequest
-	1, // 3: students.service.v1.UserService.GetUsernamesByEmails:output_type -> students.service.v1.GetUsernamesByEmailsResponse
+	1, // 3: students.service.v1.UserService.GetUsernames:output_type -> students.service.v1.GetUsernamesResponse
 	3, // 4: students.service.v1.UserService.UpsertUserInfos:output_type -> students.service.v1.GetUserInfoUpsertResponce
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type

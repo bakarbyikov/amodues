@@ -38,27 +38,27 @@ func (_m *UserStorage) EXPECT() *UserStorage_Expecter {
 	return &UserStorage_Expecter{mock: &_m.Mock}
 }
 
-// GetUserInfoByEmails provides a mock function for the type UserStorage
-func (_mock *UserStorage) GetUserInfoByEmails(ctx context.Context, emails []string) (*[]string, error) {
+// GetUsernames provides a mock function for the type UserStorage
+func (_mock *UserStorage) GetUsernames(ctx context.Context, emails *[]string) (*[]string, error) {
 	ret := _mock.Called(ctx, emails)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetUserInfoByEmails")
+		panic("no return value specified for GetUsernames")
 	}
 
 	var r0 *[]string
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) (*[]string, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) (*[]string, error)); ok {
 		return returnFunc(ctx, emails)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []string) *[]string); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) *[]string); ok {
 		r0 = returnFunc(ctx, emails)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*[]string)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []string) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *[]string) error); ok {
 		r1 = returnFunc(ctx, emails)
 	} else {
 		r1 = ret.Error(1)
@@ -66,27 +66,27 @@ func (_mock *UserStorage) GetUserInfoByEmails(ctx context.Context, emails []stri
 	return r0, r1
 }
 
-// UserStorage_GetUserInfoByEmails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUserInfoByEmails'
-type UserStorage_GetUserInfoByEmails_Call struct {
+// UserStorage_GetUsernames_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetUsernames'
+type UserStorage_GetUsernames_Call struct {
 	*mock.Call
 }
 
-// GetUserInfoByEmails is a helper method to define mock.On call
+// GetUsernames is a helper method to define mock.On call
 //   - ctx context.Context
-//   - emails []string
-func (_e *UserStorage_Expecter) GetUserInfoByEmails(ctx interface{}, emails interface{}) *UserStorage_GetUserInfoByEmails_Call {
-	return &UserStorage_GetUserInfoByEmails_Call{Call: _e.mock.On("GetUserInfoByEmails", ctx, emails)}
+//   - emails *[]string
+func (_e *UserStorage_Expecter) GetUsernames(ctx interface{}, emails interface{}) *UserStorage_GetUsernames_Call {
+	return &UserStorage_GetUsernames_Call{Call: _e.mock.On("GetUsernames", ctx, emails)}
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) Run(run func(ctx context.Context, emails []string)) *UserStorage_GetUserInfoByEmails_Call {
+func (_c *UserStorage_GetUsernames_Call) Run(run func(ctx context.Context, emails *[]string)) *UserStorage_GetUsernames_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 []string
+		var arg1 *[]string
 		if args[1] != nil {
-			arg1 = args[1].([]string)
+			arg1 = args[1].(*[]string)
 		}
 		run(
 			arg0,
@@ -96,46 +96,46 @@ func (_c *UserStorage_GetUserInfoByEmails_Call) Run(run func(ctx context.Context
 	return _c
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) Return(strings *[]string, err error) *UserStorage_GetUserInfoByEmails_Call {
+func (_c *UserStorage_GetUsernames_Call) Return(strings *[]string, err error) *UserStorage_GetUsernames_Call {
 	_c.Call.Return(strings, err)
 	return _c
 }
 
-func (_c *UserStorage_GetUserInfoByEmails_Call) RunAndReturn(run func(ctx context.Context, emails []string) (*[]string, error)) *UserStorage_GetUserInfoByEmails_Call {
+func (_c *UserStorage_GetUsernames_Call) RunAndReturn(run func(ctx context.Context, emails *[]string) (*[]string, error)) *UserStorage_GetUsernames_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// UpsertUserInfo provides a mock function for the type UserStorage
-func (_mock *UserStorage) UpsertUserInfo(ctx context.Context, userInfos []*models.UserInfo) error {
-	ret := _mock.Called(ctx, userInfos)
+// SetUsers provides a mock function for the type UserStorage
+func (_mock *UserStorage) SetUsers(ctx context.Context, users []*models.UserInfo) error {
+	ret := _mock.Called(ctx, users)
 
 	if len(ret) == 0 {
-		panic("no return value specified for UpsertUserInfo")
+		panic("no return value specified for SetUsers")
 	}
 
 	var r0 error
 	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.UserInfo) error); ok {
-		r0 = returnFunc(ctx, userInfos)
+		r0 = returnFunc(ctx, users)
 	} else {
 		r0 = ret.Error(0)
 	}
 	return r0
 }
 
-// UserStorage_UpsertUserInfo_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpsertUserInfo'
-type UserStorage_UpsertUserInfo_Call struct {
+// UserStorage_SetUsers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SetUsers'
+type UserStorage_SetUsers_Call struct {
 	*mock.Call
 }
 
-// UpsertUserInfo is a helper method to define mock.On call
+// SetUsers is a helper method to define mock.On call
 //   - ctx context.Context
-//   - userInfos []*models.UserInfo
-func (_e *UserStorage_Expecter) UpsertUserInfo(ctx interface{}, userInfos interface{}) *UserStorage_UpsertUserInfo_Call {
-	return &UserStorage_UpsertUserInfo_Call{Call: _e.mock.On("UpsertUserInfo", ctx, userInfos)}
+//   - users []*models.UserInfo
+func (_e *UserStorage_Expecter) SetUsers(ctx interface{}, users interface{}) *UserStorage_SetUsers_Call {
+	return &UserStorage_SetUsers_Call{Call: _e.mock.On("SetUsers", ctx, users)}
 }
 
-func (_c *UserStorage_UpsertUserInfo_Call) Run(run func(ctx context.Context, userInfos []*models.UserInfo)) *UserStorage_UpsertUserInfo_Call {
+func (_c *UserStorage_SetUsers_Call) Run(run func(ctx context.Context, users []*models.UserInfo)) *UserStorage_SetUsers_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -153,12 +153,12 @@ func (_c *UserStorage_UpsertUserInfo_Call) Run(run func(ctx context.Context, use
 	return _c
 }
 
-func (_c *UserStorage_UpsertUserInfo_Call) Return(err error) *UserStorage_UpsertUserInfo_Call {
+func (_c *UserStorage_SetUsers_Call) Return(err error) *UserStorage_SetUsers_Call {
 	_c.Call.Return(err)
 	return _c
 }
 
-func (_c *UserStorage_UpsertUserInfo_Call) RunAndReturn(run func(ctx context.Context, userInfos []*models.UserInfo) error) *UserStorage_UpsertUserInfo_Call {
+func (_c *UserStorage_SetUsers_Call) RunAndReturn(run func(ctx context.Context, users []*models.UserInfo) error) *UserStorage_SetUsers_Call {
 	_c.Call.Return(run)
 	return _c
 }

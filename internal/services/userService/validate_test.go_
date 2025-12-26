@@ -1,4 +1,4 @@
-package userService
+package userservice
 
 import (
 	"github.com/Domenick1991/students/internal/models"

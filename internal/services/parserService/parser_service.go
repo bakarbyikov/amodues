@@ -4,22 +4,22 @@ import (
 	"context"
 )
 
-type UserService interface {
-	GetUserInfoByEmails(
-		ctx context.Context,
-		Emails []string,
-	) (*[]string, error)
-}
+// type UserService interface {
+// 	GetUserInfoByEmails(
+// 		ctx context.Context,
+// 		Emails *[]string,
+// 	) (*[]string, error)
+// }
 
 type ParserService struct {
-	userService UserService
+	// userService UserService
 }
 
 func NewParserService(
 	ctx context.Context,
-	userService UserService,
+	// userService UserService,
 ) *ParserService {
 	return &ParserService{
-		userService: userService,
+		// userService: userService,
 	}
 }

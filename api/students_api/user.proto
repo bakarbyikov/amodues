@@ -7,9 +7,9 @@ option go_package = "github.com/Domenick1991/students/internal/pb/students_api";
 import "google/api/annotations.proto";
 
 service UserService {
-   rpc GetUsernamesByEmails (GetUsernamesByEmailsRequest) returns (GetUsernamesByEmailsResponse) {
+   rpc GetUsernames (GetUsernamesRequest) returns (GetUsernamesResponse) {
         option (google.api.http) = {
-            post: "/userInfo/get-by-emails"
+            post: "/userInfo/get-usernames"
             body: "*"
         };
     }
@@ -22,11 +22,11 @@ service UserService {
     }
  }
 
-message GetUsernamesByEmailsRequest {
+message GetUsernamesRequest {
     repeated string emails = 1;
 }
 
-message GetUsernamesByEmailsResponse {
+message GetUsernamesResponse {
     repeated string usernames = 1;
 }
 

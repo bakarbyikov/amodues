@@ -123,7 +123,7 @@ func (_m *ParserService) EXPECT() *ParserService_Expecter {
 }
 
 // Parse provides a mock function for the type ParserService
-func (_mock *ParserService) Parse(ctx context.Context, mails []*models.Mail) ([]*models.Event, error) {
+func (_mock *ParserService) Parse(ctx context.Context, mails *[]models.Mail) ([]*models.Event, error) {
 	ret := _mock.Called(ctx, mails)
 
 	if len(ret) == 0 {
@@ -132,17 +132,17 @@ func (_mock *ParserService) Parse(ctx context.Context, mails []*models.Mail) ([]
 
 	var r0 []*models.Event
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Mail) ([]*models.Event, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]models.Mail) ([]*models.Event, error)); ok {
 		return returnFunc(ctx, mails)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*models.Mail) []*models.Event); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]models.Mail) []*models.Event); ok {
 		r0 = returnFunc(ctx, mails)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).([]*models.Event)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*models.Mail) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *[]models.Mail) error); ok {
 		r1 = returnFunc(ctx, mails)
 	} else {
 		r1 = ret.Error(1)
@@ -157,20 +157,20 @@ type ParserService_Parse_Call struct {
 
 // Parse is a helper method to define mock.On call
 //   - ctx context.Context
-//   - mails []*models.Mail
+//   - mails *[]models.Mail
 func (_e *ParserService_Expecter) Parse(ctx interface{}, mails interface{}) *ParserService_Parse_Call {
 	return &ParserService_Parse_Call{Call: _e.mock.On("Parse", ctx, mails)}
 }
 
-func (_c *ParserService_Parse_Call) Run(run func(ctx context.Context, mails []*models.Mail)) *ParserService_Parse_Call {
+func (_c *ParserService_Parse_Call) Run(run func(ctx context.Context, mails *[]models.Mail)) *ParserService_Parse_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 []*models.Mail
+		var arg1 *[]models.Mail
 		if args[1] != nil {
-			arg1 = args[1].([]*models.Mail)
+			arg1 = args[1].(*[]models.Mail)
 		}
 		run(
 			arg0,
@@ -185,7 +185,7 @@ func (_c *ParserService_Parse_Call) Return(events []*models.Event, err error) *P
 	return _c
 }
 
-func (_c *ParserService_Parse_Call) RunAndReturn(run func(ctx context.Context, mails []*models.Mail) ([]*models.Event, error)) *ParserService_Parse_Call {
+func (_c *ParserService_Parse_Call) RunAndReturn(run func(ctx context.Context, mails *[]models.Mail) ([]*models.Event, error)) *ParserService_Parse_Call {
 	_c.Call.Return(run)
 	return _c
 }
