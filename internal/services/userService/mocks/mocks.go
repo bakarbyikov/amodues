@@ -39,27 +39,33 @@ func (_m *UserStorage) EXPECT() *UserStorage_Expecter {
 }
 
 // GetUsernames provides a mock function for the type UserStorage
-func (_mock *UserStorage) GetUsernames(ctx context.Context, emails *[]string) (*[]string, error) {
-	ret := _mock.Called(ctx, emails)
+func (_mock *UserStorage) GetUsernames(ctx context.Context, emails ...string) ([]string, error) {
+	var tmpRet mock.Arguments
+	if len(emails) > 0 {
+		tmpRet = _mock.Called(ctx, emails)
+	} else {
+		tmpRet = _mock.Called(ctx)
+	}
+	ret := tmpRet
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetUsernames")
 	}
 
-	var r0 *[]string
+	var r0 []string
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) (*[]string, error)); ok {
-		return returnFunc(ctx, emails)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...string) ([]string, error)); ok {
+		return returnFunc(ctx, emails...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *[]string) *[]string); ok {
-		r0 = returnFunc(ctx, emails)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...string) []string); ok {
+		r0 = returnFunc(ctx, emails...)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*[]string)
+			r0 = ret.Get(0).([]string)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *[]string) error); ok {
-		r1 = returnFunc(ctx, emails)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, ...string) error); ok {
+		r1 = returnFunc(ctx, emails...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -73,35 +79,38 @@ type UserStorage_GetUsernames_Call struct {
 
 // GetUsernames is a helper method to define mock.On call
 //   - ctx context.Context
-//   - emails *[]string
-func (_e *UserStorage_Expecter) GetUsernames(ctx interface{}, emails interface{}) *UserStorage_GetUsernames_Call {
-	return &UserStorage_GetUsernames_Call{Call: _e.mock.On("GetUsernames", ctx, emails)}
+//   - emails ...string
+func (_e *UserStorage_Expecter) GetUsernames(ctx interface{}, emails ...interface{}) *UserStorage_GetUsernames_Call {
+	return &UserStorage_GetUsernames_Call{Call: _e.mock.On("GetUsernames",
+		append([]interface{}{ctx}, emails...)...)}
 }
 
-func (_c *UserStorage_GetUsernames_Call) Run(run func(ctx context.Context, emails *[]string)) *UserStorage_GetUsernames_Call {
+func (_c *UserStorage_GetUsernames_Call) Run(run func(ctx context.Context, emails ...string)) *UserStorage_GetUsernames_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *[]string
-		if args[1] != nil {
-			arg1 = args[1].(*[]string)
+		var arg1 []string
+		var variadicArgs []string
+		if len(args) > 1 {
+			variadicArgs = args[1].([]string)
 		}
+		arg1 = variadicArgs
 		run(
 			arg0,
-			arg1,
+			arg1...,
 		)
 	})
 	return _c
 }
 
-func (_c *UserStorage_GetUsernames_Call) Return(strings *[]string, err error) *UserStorage_GetUsernames_Call {
+func (_c *UserStorage_GetUsernames_Call) Return(strings []string, err error) *UserStorage_GetUsernames_Call {
 	_c.Call.Return(strings, err)
 	return _c
 }
 
-func (_c *UserStorage_GetUsernames_Call) RunAndReturn(run func(ctx context.Context, emails *[]string) (*[]string, error)) *UserStorage_GetUsernames_Call {
+func (_c *UserStorage_GetUsernames_Call) RunAndReturn(run func(ctx context.Context, emails ...string) ([]string, error)) *UserStorage_GetUsernames_Call {
 	_c.Call.Return(run)
 	return _c
 }

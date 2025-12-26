@@ -1,0 +1,155 @@
+Delivered-To: bakarbyikov@gmail.com
+Received: by 2002:a05:6200:4715:b0:610:e939:7cda with SMTP id bz21csp1745998qnb;
+        Fri, 26 Dec 2025 03:45:46 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGYAUUln7uaJvaFbs0pdHRb1BQdAAtF+2+wpAVSxGkuF30mOJvKtBeRfJ6isMsyN4hMUt6H
+X-Received: by 2002:ac2:4858:0:b0:59a:109c:6c11 with SMTP id 2adb3069b0e04-59a17def6a2mr5609663e87.47.1766749546008;
+        Fri, 26 Dec 2025 03:45:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1766749546; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lHqbapxg6NflOnB+vrK+TEBB57afGDnqwSwGF90l8JqjQjBpYYI0lSYvve7p63Iu1X
+         2+sfHS6fIfyXDMEDh8U/o7lw/0wuFxscSMXorP+07b8d3D8df1MjOAGbGKIFiDlVgRAH
+         nJ50jIjTI2aXmMAuXbPqLKJmN5sXZTaY9cgb4Ps/A/8QUKl4d0L3HhXKxFOKb7t9ejmA
+         h0rBQohZU1np7zJDA0pyG1sFMLNwfcYEBACH8lRGf/5lJFJEDB6zoTuqpZhATIz1JW7A
+         qtmYV1yjDllUbX5WnkBeFxQLm379D4l//15c2Fyy1oS1rr8LGqSiQkjSSLhfvqkQpg9d
+         iK/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:message-id:date:mime-version:subject
+         :references:in-reply-to:to:from:dkim-signature;
+        bh=PsIB7jRc5FWoRR6GMt1qzVZnAuVSz7yOVtT+DDYiGxs=;
+        fh=PYYV9sQCg8O/36x8EPLR5UlOfrJ4N9K/8SmSKBrefro=;
+        b=bAzEdKpOAYr1JsWvwwK0ydUzQCtvBRwMngGTsWQAwhtp20+l4CGZmeRMZl6fV3uCS3
+         1CZ/rbz0sm2MilFIH+ZzldsIjbiEAcUX1arTHHQ8ZsSatQ0cUewO1xUbpL9mR09nW6nQ
+         3ZwkPhHiItEywzSkNY+6zcBrI0VukLKxMKb8jAJdHlQqsoyuCM+XoKd3ctC7KBc6O07T
+         L2Fr5wyNbxzgV9A3KtGt1aoAhfrS/IEnEgfxVY5YIlgMw9XtgwZwv9mgqlOyS6D4w3Uj
+         l8ZRpo1M2yijE1iDbwcPLKOdvYfbZw8Yl7Nad1QS20ezje/AcMHpaWiWLd+VdtXZd6HU
+         77zQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=neutral (body hash did not verify) header.i=@study.utmn.ru header.s=mail header.b=ZMhBeuIr;
+       spf=pass (google.com: domain of stud0000264841@study.utmn.ru designates 178.154.239.208 as permitted sender) smtp.mailfrom=stud0000264841@study.utmn.ru;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=utmn.ru
+Return-Path: <stud0000264841@study.utmn.ru>
+Received: from forward500d.mail.yandex.net (forward500d.mail.yandex.net. [178.154.239.208])
+        by mx.google.com with ESMTPS id 2adb3069b0e04-59a185df346si8379327e87.81.2025.12.26.03.45.45
+        for <bakarbyikov@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 26 Dec 2025 03:45:45 -0800 (PST)
+Received-SPF: pass (google.com: domain of stud0000264841@study.utmn.ru designates 178.154.239.208 as permitted sender) client-ip=178.154.239.208;
+Authentication-Results: mx.google.com;
+       dkim=neutral (body hash did not verify) header.i=@study.utmn.ru header.s=mail header.b=ZMhBeuIr;
+       spf=pass (google.com: domain of stud0000264841@study.utmn.ru designates 178.154.239.208 as permitted sender) smtp.mailfrom=stud0000264841@study.utmn.ru;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=utmn.ru
+Received: from mail-nwsmtp-mxback-production-main-65.klg.yp-c.yandex.net (mail-nwsmtp-mxback-production-main-65.klg.yp-c.yandex.net [IPv6:2a02:6b8:c43:4700:0:640:3453:0])
+	by forward500d.mail.yandex.net (Yandex) with ESMTPS id 75705812E3
+	for <bakarbyikov@gmail.com>; Fri, 26 Dec 2025 14:45:45 +0300 (MSK)
+Received: from mail.yandex.ru (2a02:6b8:c43:341:0:640:ef0e:0 [2a02:6b8:c43:341:0:640:ef0e:0])
+	by mail-nwsmtp-mxback-production-main-65.klg.yp-c.yandex.net (mxback/Yandex) with HTTPS id gjcpgY3snKo0-bi6rtW4X;
+	Fri, 26 Dec 2025 14:45:45 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=study.utmn.ru;
+	s=mail; t=1766749545;
+	bh=wyElq9A/IyvMXbiuTlq5Xgmff7TkvLCpQWSFYDuSTaw=;
+	h=Message-Id:References:Date:Subject:To:In-Reply-To:From;
+	b=ZMhBeuIr9mSip8ezaUPnchcqhmiCUzi9/Vhh0TVsg0Ib+ZttwixreSWtCujEuqUTD
+	 OtEN+Vs1y3xOFz5PR+A0ZYY9ZC+znnPdpvka2hWDVNv5qvOmAMCfConLrNno47drC/
+	 7+XYn2+rYbjjH+NmSS+vHj6bEae3fBdQGwTuYvdE=
+Authentication-Results: mail-nwsmtp-mxback-production-main-65.klg.yp-c.yandex.net; dkim=pass header.i=@study.utmn.ru
+Received: by mail-sendbernar-production-main-85.klg.yp-c.yandex.net (sendbernar/Yandex) with HTTPS id 42ccc17004468310df9cd0d5d22dc28c;
+	Fri, 26 Dec 2025 14:45:45 +0300
+From: =?utf-8?B?0KHQv9C40YbRi9C9INCS0LjRgtCw0LvQuNC5INCQ0LvQtdC60YHQtdC10LLQuNGH?= <stud0000264841@study.utmn.ru>
+To: bakarbyikov@gmail.com
+In-Reply-To: <1621942197.73264.1764597109164@person-notification-service-56985db558-k5k9m>
+References: <1621942197.73264.1764597109164@person-notification-service-56985db558-k5k9m>
+Subject: =?utf-8?B?RndkOiBNb2RldXMgLyDQoSAxNSDQtNC10LrQsNCx0YDRjyAyMDI1INC/0L4gMjgg0LTQtdC60LDQsdGA?=
+	=?utf-8?B?0Y8gMjAyNSDQvtC/0YPQsdC70LjQutC+0LLQsNC90L4g0L3QvtCy0L7QtSDRgNCw0YHQv9C40YHQsNC9?=
+	=?utf-8?B?0LjQtQ==?=
+MIME-Version: 1.0
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Fri, 26 Dec 2025 16:45:45 +0500
+Message-Id: <2560761766749545@52de0c95-334b-4d36-b6a7-eab6d9b1cde7>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/html; charset=utf-8
+
+<br /> <br /><br />-------- Пересылаемое сообщение --------<br /><b>Кому:</b> "stud0000264841@study.utmn.ru" &lt;stud0000264841@study.utmn.ru&gt;;<br /><b>Тема:</b> Modeus / С 15 декабря 2025 по 28 декабря 2025 опубликовано новое расписание;<br />18:51, 1 декабря 2025 г., "info@noreply.modeus.org" &lt;info@noreply.modeus.org&gt;:<br /><blockquote class="210e7a848e8fcb45wmi-quote">
+
+
+
+
+
+<p>
+    Добрый день,
+    <br />
+    <br />
+    Изменилось расписание на период с
+    15.12.2025
+    по
+    28.12.2025.
+    <br />
+    <a href="https://utmn.modeus.org/schedule-calendar/my?calendar=%7B%22view%22%3A%22agendaWeek%22%2C%22date%22%3A%222025-12-15T00%3A00%22%7D">Посмотреть в календаре</a>.
+</p>
+
+<div>
+    <p>Мероприятия добавлены в расписание:</p>
+    <ul>
+        <li>
+            <a href="https://utmn.modeus.org/schedule-calendar/my/events/c7726773-a392-4848-92a9-664a9d1229f2">Разработка требований и проектирование программного обеспечения / РТиППО-П-МОиАИС-22.01 / Документация ПО</a>
+            <br />
+            Время проведения:
+            понедельник, 22 декабря 2025, 17:30
+            —
+            19:00
+            <br />
+            Место проведения:
+            
+            
+                
+                209
+            
+            <br />
+            Преподаватель:
+            
+            
+                Коцур Вадим Вадимович
+            
+            <br />
+        </li>
+        <li>
+            <a href="https://utmn.modeus.org/schedule-calendar/my/events/44184f54-ddf5-47ad-aaf2-5a9d8da735d2">Разработка требований и проектирование программного обеспечения / РТиППО-П-МОиАИС-22.01 / Защита итоговых проектов</a>
+            <br />
+            Время проведения:
+            понедельник, 22 декабря 2025, 19:10
+            —
+            20:40
+            <br />
+            Место проведения:
+            
+            
+                
+                209
+            
+            <br />
+            Преподаватель:
+            
+            
+                Коцур Вадим Вадимович
+            
+            <br />
+        </li>
+    </ul>
+</div>
+
+
+
+
+
+
+
+
+
+<p>Данное письмо сформировано автоматически, отвечать на него не требуется.</p>
+<p>
+ООО ЗИС, 127055, г. Москва, ул. Лесная, д. 43, <a href="mailto:help@modeus.org">help@modeus.org</a>
+</p>
+
+
+</blockquote><br />-------- Конец пересылаемого сообщения --------<br /><br /><br />-- <br />Отправлено из мобильного приложения Яндекс Почты

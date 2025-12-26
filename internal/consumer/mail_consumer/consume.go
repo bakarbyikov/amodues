@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/Domenick1991/students/internal/models"
+	"github.com/pkg/errors"
 	"github.com/segmentio/kafka-go"
 )
 
@@ -34,7 +35,7 @@ func (c *MailConsumer) Consume(ctx context.Context) {
 		}
 		err = c.mailProcessor.Handle(ctx, mail)
 		if err != nil {
-			slog.Error("Handle", "error", err)
+			slog.Error(errors.Wrap(err, "handle error").Error())
 		}
 	}
 

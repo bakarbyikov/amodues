@@ -2,6 +2,11 @@ package parserservice
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+
+	"regexp"
 
 	"github.com/Domenick1991/students/internal/models"
 )
@@ -10,44 +15,76 @@ func (s *ParserService) Parse(
 	ctx context.Context,
 	text string,
 ) ([]*models.Event, error) {
-	// expect one event for each mail
-	events := make([]*models.Event, 1)
-	events[0] = &models.Event{
-		ID:       1,
-		Unit:     text,
-		Topic:    "Topic",
-		Start:    1672123200, // Example timestamp
-		End:      1672126800, // Example timestamp
-		Location: "Room 101",
-		Lecturer: "Lecturer",
-		Group:    "CS101",
-		Type:     "Lecture",
+	items, err := get_items(normalize(text))
+	if err != nil {
+		return nil, err
+	}
+	events := make([]*models.Event, len(items))
+	for i, item := range items {
+		event, err := get_event(item)
+		if err != nil {
+			return nil, err
+		}
+		events[i] = event
 	}
 	return events, nil
+}
 
-	// // TODO: replace loop with map
-	// emails := make([]string, len(*mails))
-	// for i, mail := range *mails {
-	// 	emails[i] = mail.Reciever
-	// }
+func get_event(item string) (*models.Event, error) {
+	place, err := get_place(item)
+	if err != nil {
+		return nil, err
+	}
+	event := models.Event{
+		ID:       0,
+		Unit:     "Unit",
+		Topic:    "Topic",
+		Start:    0,
+		End:      0,
+		Location: place,
+		Lecturer: "Lecturer",
+		Group:    "Group",
+		Type:     "Type",
+	}
+	return &event, nil
+}
 
-	// usernames, err := s.userService.GetUserInfoByEmails(ctx, &emails)
-	// if err != nil {
-	// 	return events, errors.Wrap(err, "GetUserInfoByEmails error")
-	// }
+func normalize(text string) string {
+	dedup_exp := regexp.MustCompile(`\s+`)
+	return dedup_exp.ReplaceAllString(text, " ")
+}
 
-	// for i, mail := range *mails {
-	// 	events[i] = &models.Event{
-	// 		ID:       1,
-	// 		Unit:     mail.Reciever,
-	// 		Topic:    mail.Text,
-	// 		Start:    1672123200, // Example timestamp
-	// 		End:      1672126800, // Example timestamp
-	// 		Location: "Room 101",
-	// 		Lecturer: (*usernames)[i],
-	// 		Group:    "CS101",
-	// 		Type:     "Lecture",
-	// 	}
-	// }
-	// return events, nil
+func get_list(text string) (string, error) {
+	list_exp := regexp.MustCompile(`<ul> ?([^\s]*) ?</ul>`)
+	matches := list_exp.FindStringSubmatch(text)
+
+	slog.Info(fmt.Sprintf("Got matches=%v", matches))
+
+	if len(matches) <= 1 {
+		return "", errors.New("Can't find list in text")
+	}
+
+	return matches[1], nil
+}
+
+func get_items(text string) ([]string, error) {
+	item_exp := regexp.MustCompile(`<li> ?([^\s]*) ?</li>`)
+	list, err := get_list(text)
+	if err != nil {
+		return nil, err
+	}
+	matches := item_exp.FindStringSubmatch(list)
+	if len(matches) <= 1 {
+		return nil, errors.New("Can't find items in list")
+	}
+	return matches[1:], nil
+}
+
+func get_place(text string) (string, error) {
+	place_exp := regexp.MustCompile(`<br /> Место проведения: ?([^\s]*) ?<br />`)
+	matches := place_exp.FindStringSubmatch(text)
+	if len(matches) <= 1 {
+		return "", errors.New("Can't find place in item")
+	}
+	return matches[1], nil
 }
